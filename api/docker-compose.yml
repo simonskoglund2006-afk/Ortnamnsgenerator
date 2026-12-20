@@ -1,0 +1,20 @@
+name: ortsnamn
+
+# Ortsnamn API (stub). Deploy rules: see ../DOCKER_CONTEXT.md
+services:
+  ortsnamn:
+    build: .
+    restart: unless-stopped
+    mem_limit: 1g
+    networks:
+      - proxy
+    labels:
+      - traefik.enable=true
+      - "traefik.http.routers.ortsnamn.rule=Host(`ortsnamn.simon.dlnd.co`)"
+      - traefik.http.routers.ortsnamn.entrypoints=web
+      # uvicorn listens on 8000, not 80
+      - traefik.http.services.ortsnamn.loadbalancer.server.port=8000
+
+networks:
+  proxy:
+    external: true

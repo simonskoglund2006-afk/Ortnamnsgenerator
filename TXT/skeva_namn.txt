@@ -1,0 +1,50 @@
+5220103332,Kattrumpan
+5230910698,Sibirien
+5232712202,Kattskallen
+5253807429,Nedre Sånka
+5253807430,Övre Sånka
+5253646476,Fyrtiosjuan
+5272588848,Kranskötaren
+5272109526,Arbetsledaren
+5272109521,Golvläggaren
+5271908598,Staffas mosse
+5302593166,Kyrklasse
+7487461489,Punglätta
+13747705634,Smörklicken
+1392826062,Konstepidemin
+7471024277,Finnbrännan
+1385242825,Finnfara
+7477159806,Finnstängseln
+2356927931,Pyramiderna
+1329662483,Brinks Gurkor
+13440718195,Spökekröken
+13437855080,Jössemösse
+13320752050,Gubbröjningen
+13226688510,Gubbhuvudet
+13160632675,Studentvilan
+13159745925,Ryssgravarna
+13674490867,Grusfickan
+13666704439,Helvetets trappa
+13628461531,Helvetesporten
+13514924204,Vällingträsket
+13504167707,Bönsäcken
+360851857,Matsäck
+363670742,Trollriket
+360688188,Heliga Landet
+339535826,Handöl
+5103910197,Lilla Kodansen
+261182464,Bästekille
+6813862620,Tripolis
+7456313442,Koborgen
+7456230405,Klukshåckren
+4395346896,Mälarpirater
+2663119778,Mitt i världen
+11184280635,Burviks barnkoloni
+6204631765,Pysslingeröret
+4415233081,FYRA MACKAR!!!!!, 59.8681516,17.6597258
+6477876264,Hundturken
+7309719482,När Andersfolk
+7315458098,När Pålsfolk
+7309719483,När Lillmånsfolk
+10708790801,Trollens B & B
+2930046959,Lustighej
