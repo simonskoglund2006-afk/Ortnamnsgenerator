@@ -1,13 +1,12 @@
 from pandas import read_csv
 import pandas as pd
-base_fp = r"C:\Users\simon\OneDrive - BTH Student\Dokument\Projects\Ortsnamngeneration\RE"
 
-in_fp        =  base_fp + r"\CSV\raw_data.csv"
-segmented_fp =  base_fp + r"\CSV\segmented_pn.csv"
-unmatched_fp =  base_fp + r"\CSV\unmatched_pn.csv"
-efterled_fp  =  base_fp + r"\TXT\efterled.txt"
-andelser_fp  =  base_fp + r"\TXT\andelser.txt"
-gen_led_fp   =  base_fp + r"\TXT\gen_led.txt"
+in_fp        =  r"Ortnamnsgenerator\CSV\raw_data.csv"
+segmented_fp =  r"Ortnamnsgenerator\CSV\segmented_pn.csv"
+unmatched_fp =  r"Ortnamnsgenerator\CSV\unmatched_pn.csv"
+efterled_fp  =  r"Ortnamnsgenerator\TXT\efterled.txt"
+andelser_fp  =  r"Ortnamnsgenerator\TXT\andelser.txt"
+gen_led_fp   =  r"Ortnamnsgenerator\TXT\gen_led.txt"
 
 df = read_csv(in_fp, sep=",")   # dataframe with columns: [id, name, place, lon, lat]
 

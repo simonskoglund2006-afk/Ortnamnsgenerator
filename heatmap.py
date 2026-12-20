@@ -11,7 +11,7 @@ R = 6378137
 class Map:
     def __init__(self, title, bounds, map_type="white"):
         self.fig, self.ax = plt.subplots()
-        fp = r"C:\Users\simon\OneDrive - BTH Student\Dokument\Projects\Ortsnamngeneration\RE\CSV\segmented_pn.csv"
+        fp = r"Ortnamnsgenerator\CSV\segmented_pn.csv"
         self.df =  read_csv(fp, sep=",")
 
         st = t.time()
@@ -20,7 +20,7 @@ class Map:
         self.ax.set_xlabel("Eastling")
         self.ax.set_ylabel("Northling")
         
-        self.pred_text = self.fig.text(0.5, 0.02, "Hulta",
+        self.pred_text = self.fig.text(0.5, 0.02, "",
             ha="center", va="bottom", fontsize=12)
         self.pred_text.set_color("red")
 
