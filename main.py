@@ -1,37 +1,26 @@
-from training import KNN
 from heatmap import Map
-from pandas import read_csv, DataFrame
-import numpy
+from training import KNN
+import matplotlib.pyplot as plt
+from pandas import read_csv
 
 
-title = "Sverige"
-bounds = {
-    "minlon":3, "maxlon":27,
-    "minlat":54, "maxlat":70,
-    "resolution": "h"
-    }
+X_cols, y_col = ["lat", "lon"], ["efterled"]
+fp = r"Ortnamnsgenerator\CSV\segmented_pn.csv"
+data = read_csv(fp, sep=",")
 
-m = Map(title, bounds)
+knn = KNN(data, X_cols, y_col, n_neigh=50)
+m = Map(data, map_type="mpl")
 
+def handle(lat, lon, n):
+    pred = knn.pred_n([[lat, lon]], n)
+    # print(f"clicked lat={lat:.5f}, lon={lon:.5f}, n pred: {pred[0]}")
+    return pred[0], *y_col
 
-fp = r"C:\Users\simon\OneDrive - BTH Student\Dokument\Projects\Ortsnamngeneration\RE\CSV\segmented_pn.csv"
-X_cols, y_col = ["lat", "lon"], ["root"] ## id, name, efterled, andelse, gen_led, place
+print("here")
+m.on_click(handle)
+print("or here")
 
-X, y = read_csv(fp, sep=",", usecols=X_cols).to_numpy(), 
-read_csv(fp, sep=",", usecols=y_col).to_numpy().ravel()
+plt.show()
 
-# X, y = df[X_cols], df[y_col].to_numpy().ravel()
+print("exit")
 
-knn = KNN()
-knn.train(X, y)
-
-X_pred = [  
-    [56.2,14.6],
-    [62.2,18.4],
-    [60.0,14.1],
-    [57.4,15.34],
-    [57.47,18.49]
-]
-
-pred_lst = knn.pred(X_pred)
-print(f"predicted: {", ".join(pred_lst)}")
