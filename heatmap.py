@@ -17,7 +17,7 @@ class Map:
     def __init__(
         self, 
         data: None = None, 
-        s=SETTINGS, 
+        settings=SETTINGS, 
         map_type="white"
         ):
         st = t.time()
@@ -25,11 +25,12 @@ class Map:
         self.df = data
         self.fig, self.ax = plt.subplots()
 
-        self.ax.set_title(s["title"])
+        self.ax.set_title(settings["title"])
         self.ax.set_xlabel("Eastling")
         self.ax.set_ylabel("Northling")
 
-        self.bm = self.draw_map(map_type, s)
+        self.bm = self.draw_map(map_type, settings)
+        self.cmap = plt.get_cmap("viridis")
 
         print("took:",t.time()-st, "s to draw")
         print("map made")
@@ -40,30 +41,40 @@ class Map:
                 return
             if event.button == 1: 
                 lon, lat  = self.bm(event.xdata, event.ydata, inverse=True)
-                colors = ["gold","lime","red","cornflowerblue","teal"]
-                n = 5
-                predicted, kind = callback(lat, lon, min(n, len(colors)))
+                
+                predicted, kind = callback(lat, lon)
+                
                 if getattr(self, "scatters", None) is not None:
                     for scatter in self.scatters:
                         scatter.remove()
-                self.scatters = []    
+                 
+                colors = self.cmap(np.linspace(0, 1, len(predicted)))[::-1]
+                
+                self.scatters = []
                 for i, p in enumerate(predicted):
-                    scatter = self.scatter_all(p, k=kind, c=colors[i], a=0.5)
+                    
+                    scatter = self.scatter_all(p, kind, c=colors[i], a=0.5, 
+                                               zorder=(len(predicted)-(i+1)))
                     self.scatters.append(scatter)
-                self.ax.legend(loc="upper right", markerscale=3)
+                
+                leg = self.ax.legend(fontsize="small", loc="upper right", markerscale=6)
+                leg.set_zorder(len(predicted))
 
                 if getattr(self, "dot", None) is not None:
                     self.dot.remove()
-                self.dot, = self.ax.plot(event.xdata, event.ydata,"r+", markersize=3)
+                self.dot, = self.ax.plot(event.xdata, event.ydata,"r+", markersize=6)
     
                 self.fig.canvas.draw_idle()
 
         self.fig.canvas.mpl_connect("button_press_event", _handler)
     
-    def scatter_all(self, query, k, c= "gold", s= 0.4, a=1):
-        xy = self.find_all(query, k, ["lon", "lat"]).T.values.tolist()
-        
-        scatter = self.bm.scatter(*xy, latlon=True, label=query, c=c, s=s, alpha=a)
+    def scatter_all(self, query, kind, c="gold", s=1, a=1, zorder=0):
+        xy = self.find_all(query, kind, ["lon", "lat"])
+        if xy is None:
+            return
+        X, y = xy.T.values.tolist()
+        scatter = self.bm.scatter(X, y, label=query, 
+            color=c, s=s, alpha=a, latlon=True, zorder=zorder)
         self.fig.canvas.draw_idle()
         return scatter    
     
@@ -141,6 +152,9 @@ SETTINGS_PRESETS = {
 def main():
     data = None
     bm = Map(data, SETTINGS_PRESETS["sweden"], map_type="white")
+    scatter = bm.scatter_all("hagen", "root", s=2, c="gold")
+    if scatter is not None:
+        bm.ax.legend(loc="upper right", markerscale=3)
     plt.show()
     
 if __name__ == "__main__":
