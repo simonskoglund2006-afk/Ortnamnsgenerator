@@ -57,7 +57,7 @@ for pn in names:
             for els in efterled_dict[end[0]]:
                 if end.lower() in els or end.lower() in list(e+"s" for e in els) and end!=pn:
                     pn_vars["forled"] = stripped_pn[:i]
-                    pn_vars["efterled"] = end
+                    pn_vars["efterled"] = end[:-1] if end[-1] == "s" and end[:-1] in els else end
                     pn_vars["root"] = els[0]
         pn_vars["name"] = stripped_pn
         pn_vars["gen_led"] = gen_led

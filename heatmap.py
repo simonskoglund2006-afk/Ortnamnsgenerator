@@ -1,10 +1,9 @@
-from pandas import read_csv, read_json, DataFrame
+from pandas import DataFrame
 import matplotlib.pyplot as plt
+from matplotlib.colors import LinearSegmentedColormap
 from mpl_toolkits.basemap import Basemap
-from math import atan, exp, pi
 import numpy as np
 import time as t
-from training import KNN
 
 SETTINGS = {
     "title": "Sverige",
@@ -15,11 +14,11 @@ SETTINGS = {
 
 class Map:
     def __init__(
-        self, 
-        data: None = None, 
-        settings=SETTINGS, 
-        map_type="white"
-        ):
+            self, 
+            data: DataFrame | None = None, 
+            settings: dict = SETTINGS, 
+            map_type: str | None = "mpl"
+            ):
         st = t.time()
 
         self.df = data
@@ -30,13 +29,14 @@ class Map:
         self.ax.set_ylabel("Northling")
 
         self.bm = self.draw_map(map_type, settings)
-        self.cmap = plt.get_cmap("viridis")
-
+        # self.cmap = plt.get_cmap("viridis")
+        self.cmap = cmap = LinearSegmentedColormap.from_list("my_grad", ["#FF0000", "#FF7F00", "#FFFF00", "#00FF00", "#0000FF", "#4B0082", "#9400D3"]) 
         print("took:",t.time()-st, "s to draw")
         print("map made")
     
     def on_click(self, callback): 
         def _handler(event):
+            
             if event.inaxes != self.ax or self.fig.canvas.toolbar.mode != "":
                 return
             if event.button == 1: 
@@ -52,9 +52,8 @@ class Map:
                 
                 self.scatters = []
                 for i, p in enumerate(predicted):
-                    
-                    scatter = self.scatter_all(p, kind, c=colors[i], a=0.5, 
-                                               zorder=(len(predicted)-(i+1)))
+                    scatter = self.scatter_all(p, kind, c=colors[i], a=0.6, s=2,
+                        zorder=(len(predicted)-(i+1)))
                     self.scatters.append(scatter)
                 
                 leg = self.ax.legend(fontsize="small", loc="upper right", markerscale=6)
@@ -115,7 +114,7 @@ class Map:
         elif map_type == "topo": 
             self.bm.etopo()
         else: 
-            m.arcgisimage(service="World_Shaded_Relief", xpixels=1000, verbose=True)
+            m.arcgisimage(service="World_Shaded_Relief", xpixels=3000, verbose=True)
             
         if borders:
             m.drawcountries()
@@ -139,7 +138,7 @@ SETTINGS_PRESETS = {
         "title": "North America",
         "minlon":-170, "maxlon":-50,
         "minlat":5, "maxlat":72,
-        "resolution": "f"
+        "resolution": "c"
         },
     "japan": {
         "title": "Japan",
@@ -151,7 +150,7 @@ SETTINGS_PRESETS = {
 
 def main():
     data = None
-    bm = Map(data, SETTINGS_PRESETS["sweden"], map_type="white")
+    bm = Map(data, SETTINGS_PRESETS["sweden"], map_type="mpl")
     scatter = bm.scatter_all("hagen", "root", s=2, c="gold")
     if scatter is not None:
         bm.ax.legend(loc="upper right", markerscale=3)

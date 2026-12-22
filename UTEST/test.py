@@ -1,20 +1,31 @@
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 import numpy as np
+from matplotlib.widgets import Button
 
-n = 10
-cmap = plt.get_cmap("viridis") 
-# cmap = LinearSegmentedColormap.from_list("my_grad", ["#1d4ed8", "#38bdf8", "#a7f3d0"])
-colors = cmap(np.linspace(0, 1, n))
 
-rng = np.random.default_rng(42)  # reproducible random generator
+MID = 0.5
 
 fig, ax = plt.subplots()
+fig.subplots_adjust(bottom=0.15)      
 
-for i, c in enumerate(colors):
-  x = rng.normal(loc=i * 2, scale=0.8, size=50)
-  y = rng.normal(loc=i * 1.5, scale=0.8, size=50)
-  ax.scatter(x, y, label=f"Group {i+1}", c=c, alpha=0.8)
+def make_button(func, label, l=0.5, b=0.03, w=0.07, h=0.07): # [left, bottom, width, height]
+  btn_ax = fig.add_axes([l-w/2, b-h/2, w, h])
+  btn = Button(btn_ax, label)
+  btn.on_clicked(func)
+  return btn  
 
-ax.legend()
+btn1 = make_button(lambda x: print(f"pressed btn 1"), "1", l=0.5, b=0.5)
+# btn2 = make_button(lambda x: print(f"pressed btn 2"), "2", l=0, b=0, w=0.5, h=0.5)
+
+
+# n = 10
+# btns = []
+# print(ax.get_position())
+# for i in range(1, n+1):
+#   s = np.linspace(0.05, 2*MID-0.05, n)
+#   btn = make_button(lambda x, i=i: print(f"pressed btn {i}"), str(i), l=s[i-1], b=0.03, w=0.06, h=0.06) # (l, b, w, h)
+#   btns.append(btn)
+
 plt.show()
+

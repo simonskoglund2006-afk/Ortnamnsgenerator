@@ -1,4 +1,5 @@
 ﻿villaområde
+Vken
 herrgård
 gärdan
 gård
@@ -34,6 +35,7 @@ vildsvinsfarm
 sameviste
 hållplats
 hpl
+stn
 klubbgarage
 farm
 brya
@@ -49,3 +51,67 @@ stadsängar
 borgruin
 terminal
 kraftstation
+stugområde
+skjutbana
+äldreboende
+landeri
+Koloniområde
+Bed & Breakfast
+B & B
+Hallar
+slätter
+Terrassen
+(Västerhamn)
+(Gamla Håhl)
+(fd. Sorunda)
+mader
+hovgårdar
+tre
+fälad
+backar
+Hamra
+stengravar
+enefälad
+1
+2
+3
+483
+gård 1
+grindar
+ed
+Högen
+Höjen 52
+Granan
+- Mörby skans
+friluftsområde
+Invallning
+1:1
+någonstans här
+-- Tio Toppar
+äga
+tjok
+Skog
+Brunn
+Hallar
+hall
+och Maderna
+Kil
+Kloster
+fjärding
+Brinka
+mun
+Andra
+portar
+Park
+fd
+Nedre
+Övre
+Större
+Mindre
+Lilla
+Stora
+center
+Västra
+Östra
+Norra
+Södra

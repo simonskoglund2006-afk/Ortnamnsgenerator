@@ -11,7 +11,7 @@ data = read_csv(fp, sep=",")
 knn = KNN(data, X_cols, y_col, n_neigh=200)
 m = Map(data, map_type="mpl")
 
-N = 5
+N = 10
 
 def handle(lat, lon):
     pred = knn.pred_n([[lat, lon]], N)

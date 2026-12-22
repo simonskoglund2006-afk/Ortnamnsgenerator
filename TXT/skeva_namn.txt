@@ -46,5 +46,19 @@
 7309719482,När Andersfolk
 7315458098,När Pålsfolk
 7309719483,När Lillmånsfolk
+7488996817,När Fäns
+7313811484,När Hansarna
 10708790801,Trollens B & B
 2930046959,Lustighej
+7489104611,Kvinnaböske
+7487910037,Sand-Jong
+2698467393,Säljinget
+7468041993,Orsa-Nisses
+7468019608,Sala-Kalle
+7467896682,Busk-Olles
+7468023073,Uti Bygget
+7467983700,Gamla Stöten
+7467922868,Nya Stöten
+7399791088,Träsko-Elofs Udde
+7087247703,Lilla Skee
+6919102599,Gubben Lust
